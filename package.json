@@ -8,7 +8,8 @@
     "test": "npx playwright test",
     "test:headed": "npx playwright test --headed",
     "test:ui": "npx playwright test --ui",
-    "codegen": "npx playwright codegen"
+    "codegen": "npx playwright codegen",
+    "install-playwright":"npx playwright install --with-deps"
   },
   "devDependencies": {
     "@playwright/test": "^1.43.0",
