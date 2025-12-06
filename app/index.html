@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playwright Mini Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="shell">
+    <div class="brand">PW Minimal</div>
+    <nav>
+      <a href="#demo">Demo</a>
+      <a href="#widgets">Widgets</a>
+      <a href="#insights">Insights</a>
+    </nav>
+  </header>
+
+  <main class="shell" id="demo">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Playwright + Modern Testing</p>
+        <h1>Minimal dashboard to smoke test your journeys.</h1>
+        <p class="lede">Fast, deterministic flows built for CI with sensible defaults from Microsoft and Meta playbooks.</p>
+        <div class="actions">
+          <button id="cta-run" data-test-id="cta-run">Run synthetic check</button>
+          <button class="ghost" id="cta-add" data-test-id="cta-add">Add widget</button>
+        </div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <p class="muted">Live status</p>
+        <div id="status-pill" class="pill ok" data-test-id="status-pill">Operational</div>
+        <div id="status-log" class="log" data-test-id="status-log"></div>
+      </div>
+    </section>
+
+    <section class="grid" id="widgets">
+      <div class="card">
+        <header>
+          <div>
+            <p class="muted">Deploys</p>
+            <h3>Release cadence</h3>
+          </div>
+          <span class="pill info">stable</span>
+        </header>
+        <div class="chart" id="deploy-chart" data-test-id="deploy-chart"></div>
+      </div>
+      <div class="card">
+        <header>
+          <div>
+            <p class="muted">Signals</p>
+            <h3>Quality gates</h3>
+          </div>
+          <span class="pill warn">watch</span>
+        </header>
+        <ul id="quality-list" class="list" data-test-id="quality-list"></ul>
+      </div>
+      <div class="card" id="insights">
+        <header>
+          <div>
+            <p class="muted">UX</p>
+            <h3>Engagement</h3>
+          </div>
+          <span class="pill info">live</span>
+        </header>
+        <div class="stats">
+          <div>
+            <p class="muted">Time on page</p>
+            <p class="stat"><span id="stat-time" data-test-id="stat-time">0</span> s</p>
+          </div>
+          <div>
+            <p class="muted">Clicks</p>
+            <p class="stat"><span id="stat-clicks" data-test-id="stat-clicks">0</span></p>
+          </div>
+          <div>
+            <p class="muted">Conversions</p>
+            <p class="stat"><span id="stat-conv" data-test-id="stat-conv">0%</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card form-card">
+      <header>
+        <div>
+          <p class="muted">Control plane</p>
+          <h3>Create a custom widget</h3>
+        </div>
+      </header>
+      <form id="widget-form" autocomplete="off" data-test-id="widget-form">
+        <label>
+          Widget title
+          <input id="widget-title" name="title" placeholder="Latency SLO" required data-test-id="widget-title" />
+        </label>
+        <label>
+          Value
+          <input id="widget-value" name="value" type="number" step="0.01" placeholder="99.9" required data-test-id="widget-value" />
+        </label>
+        <label>
+          Status
+          <select id="widget-status" name="status" data-test-id="widget-status">
+            <option value="ok">OK</option>
+            <option value="warn">Warn</option>
+            <option value="fail">Fail</option>
+          </select>
+        </label>
+        <div class="form-actions">
+          <button type="submit" data-test-id="submit-widget">Add widget</button>
+          <span class="muted" id="form-feedback" data-test-id="form-feedback">Awaiting input</span>
+        </div>
+      </form>
+      <div id="widget-preview" class="card preview" data-test-id="widget-preview"></div>
+    </section>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
